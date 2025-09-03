@@ -1,0 +1,18 @@
+﻿@using Demo.ViewModel
+@model EmpDeptColorMsgSkillViewModel
+
+@{
+    ViewData["Title"] = "DetailsViewModel";
+}
+
+<h1>DetailsViewModel</h1>
+
+<h2>@Model.EmpName</h2>
+<p>@Model.Message</p>
+<p>@Model.Color</p>
+<p>@(Model.Temprature - 10)</p>
+@foreach(var skill in Model.Skills)
+{
+    <li>@skill</li>
+}
+<p>Department: @Model.DeptName</p>

@@ -1,0 +1,26 @@
+﻿@model Employee
+
+@{
+    ViewData["Title"] = "Employee Details Page";
+}
+
+<h1>Details</h1>
+
+<partial name="_EmpPartial" />
+
+<p>@ViewData["Message"]</p>
+<p>@ViewData["Color"]</p>
+<p>@ViewBag.Color</p>
+@* <p>@(int.Parse(ViewData["Temprature"]?.ToString()??"0")-10)</p> *@
+<p>@(ViewBag.Temprature - 10)</p>
+@* @foreach(var skill in ViewData["Skills"] as List<string>)
+{
+    <li>@skill</li>
+} *@
+@foreach(var skill in ViewBag.Skills)
+{
+    <li>@skill</li>
+}
+
+
+

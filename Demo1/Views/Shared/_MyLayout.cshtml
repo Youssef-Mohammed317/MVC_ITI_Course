@@ -1,0 +1,17 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+</head>
+<body>
+    @RenderSection("myReqSection") @* this section is required *@
+    <div>
+        <h1>My Layout</h1>
+        @RenderBody()
+    </div>
+
+    @RenderSection("mySection", false) @* this section is not required *@
+</body>
+</html>

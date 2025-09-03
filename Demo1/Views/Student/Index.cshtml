@@ -1,0 +1,32 @@
+﻿@model List<Student>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+<a href="/Student/Add" class="btn-link">New</a>
+<table class="table table-hover table-bordered">
+    
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Grade</th>
+        <th>DepartmentID</th>
+        <th>Actions</th>
+
+    </tr>
+    
+    @foreach(var std in Model)
+    {
+        <tr>
+            <td>@std.Id</td>
+            <td>@std.Name</td>
+            <td>@std.Grade</td>
+            <td>@std.DepartmentId</td>
+            @* <td><a href="/Student/Edit/@std.Id" class="btn-link">Edit</a></td> *@
+            <td><a asp-controller="Student" asp-action="Edit" asp-route-id="@std.Id" class="btn-link">Edit</a></td>
+        </tr>
+    }
+</table>
+

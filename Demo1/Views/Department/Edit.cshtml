@@ -1,0 +1,21 @@
+﻿@model Demo.Models.Department
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<form method="post" action="/Department/saveedit/@Model.Id">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="@Model?.Name" />
+    </div>
+    <div class="mb-3">
+        <label for="MangerName" class="form-label">Manger Name</label>
+        <input type="text" class="form-control" id="MangerName" name="ManagerName" value="@Model?.ManagerName" />
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/Department/index" class="btn btn-link">Back</a>
+</form>
+
+

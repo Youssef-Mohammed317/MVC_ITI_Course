@@ -1,0 +1,67 @@
+﻿@model EmpWithDeptListViewModel
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<form method="post" asp-action="SaveEdit" asp-controller="Employee" asp-route-id="@Model.Id" @*action="/Employee/saveedit/@Model.Id"*@>
+    <div asp-validation-summary="All"></div>
+
+    <div class="mb-3">
+        @* <label for="name" class="form-label">Name</label> *@
+        @* <input type="text" class="form-control" id="name" name="name" value="@Model?.Name" /> *@
+        @* @Html.TextBox("Name") *@
+        @Html.LabelFor(e => e.Name)
+        <label asp-for="Name">@*Name (This is more priority)*@</label>
+        @* @Html.EditorFor(e => e.Name) *@
+        <input class="form-control form" asp-for="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+
+        @* @Html.TextBoxFor(e => e.Name, new {style = "color:red",@class = "form-control"}) *@
+    </div>
+    <div class="mb-3">
+        <label for="Salary" class="form-label">Salary</label>
+        @* <input type="text" class="form-control" id="Salary" name="Salary" value="@Model?.Salary" /> *@
+        <input type="text" class="form-control" id="Salary" name="Salary" value="@Model?.Salary" />
+        <span asp-validation-for="Salary" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label for="JobTitle" class="form-label">JobTitle</label>
+        <input type="text" class="form-control" id="JobTitle" name="JobTitle" value="@Model?.JobTitle" />
+        <span asp-validation-for="JobTitle" class="text-danger"></span>
+
+    </div>
+    <div class="mb-3">
+        <label for="Address" class="form-label">Address</label>
+        <input type="text" class="form-control" id="Address" name="Address" value="@Model?.Address" />    
+        <span asp-validation-for="Salary" class="text-danger"></span>
+
+    </div>
+    <div class="mb-3">
+        <label for="ImageUrl" class="form-label">ImageUrl</label>
+        <input type="text" class="form-control" id="ImageUrl" name="ImageUrl" value="@Model?.ImageUrl" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+
+    </div>
+    <div class="mb-3">
+        <label for="dept" class="form-label">Department</label>
+        <select name="DepartmentId" id="dept">
+            @foreach(var dept in Model?.Departments)
+            {
+                <option value="@dept.Id" selected="@(dept.Id==Model.DepartmentId)">@dept.Name</option>
+            }
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    @* <a href="/Employee/index" class="btn btn-link">Back</a> *@
+    @* @Html.ActionLink("Back","Index","Employee") *@
+    <a asp-action="Index" asp-controller="Employee">Back</a>
+    <a href="/Employee/Details/@Model.Id" class="btn btn-link">Go Details</a>
+    @Html.ActionLink("Go Details","Details","Employee",new{id=Model.Id,name=Model.Name})
+    <a asp-action="Details" asp-controller="Employee" asp-route-id="@Model.Id" asp-route-name="@Model.Name">Go Details</a>
+</form>
+
+

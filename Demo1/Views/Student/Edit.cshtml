@@ -1,0 +1,33 @@
+﻿@model StdWithDeptListModelView
+
+@{
+    ViewData["Title"] = "Edit";
+    // Fix: Use SelectList for dropdowns, not SelectListItem. Also, handle possible null.
+
+    var depts = Model.Departments != null ? new SelectList(Model.Departments, "Id", "Name") : null;
+}
+
+<form asp-action="SaveEdit" asp-controller="Student" method="post" asp-route-id="@Model.Id">
+    <div class="mb-2">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="Grade" class="form-label"></label>
+        <input asp-for="Grade" class="form-control" />
+        <span asp-validation-for="Grade" class="text-danger"></span>
+    </div>
+    <div class="mb-2">
+        <label asp-for="DepartmentId" class="form-label"></label>
+        <select asp-for="DepartmentId" asp-items="depts" class="form-control"></select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+@section Scripts {
+    @* <script src="~/lib/jquery/dist/jquery.min.js"></script> *@
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}
